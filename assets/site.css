@@ -34,6 +34,14 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:1.04;letter-spacing:-.025em;font
 .button:hover{background:#ffab5e}
 .text-link{padding:12px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#fff6}.text-link:hover{text-decoration-color:#fff}
 
+.teaser{padding-top:clamp(56px,6vw,96px);scroll-margin-top:calc(24px - clamp(56px,6vw,96px))}.teaser h2{margin-bottom:clamp(24px,3vw,44px)}
+.player{position:relative;width:min(100% - 2*var(--side),calc((100svh - 180px)*16/9),1600px);margin-inline:auto;aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
+.player video{display:block;width:100%;height:100%}
+.player button{display:none;position:absolute;inset:0;width:100%;padding:0;border:0;background:#000;cursor:pointer}.js .player button:not([hidden]){display:block}
+.player button img{width:100%;height:100%;object-fit:cover}.player button:focus-visible{outline-offset:-6px}
+.player button span{position:absolute;inset:0;margin:auto;width:clamp(84px,8vw,124px);height:clamp(84px,8vw,124px);border-radius:50%;background:var(--accent);display:grid;place-items:center;transition:background .2s}
+.player button:hover span{background:#ffab5e}.player svg{width:52%;fill:#1a0d02}
+
 .story{--h:min(56.25vw,1080px);padding:calc(var(--h)*.57) var(--side) clamp(40px,5vw,80px)}
 .story picture img{height:var(--h);bottom:auto;object-position:50% 100%}
 .story::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--space),#05060a00 calc(var(--h)*.2),#05060a00 calc(var(--h)*.62),var(--space) calc(var(--h)*.97))}
@@ -85,6 +93,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;pa
   .hero-title{min-height:calc(159vw - 86px)}.kicker{margin-bottom:14px}
   .hero h1{font-size:17.5vw}
   .hero-copy{max-width:100%}
+  .player{width:min(100%,calc((100svh - 110px)*9/16));aspect-ratio:9/16;border-radius:0}.teaser h2{margin-bottom:20px}
   .story{--h:178vw;padding-top:104vw}.story picture img{object-position:50% 0}
   .rex{display:block;min-height:0;padding:136vw 24px 0}.rex picture img{left:0;width:100%;height:178vw;object-position:50% 0}
   .rex::after{background:linear-gradient(var(--space),#05060a00 24vw,#05060a00 104vw,var(--space) 160vw)}.rex-copy{width:auto}

@@ -6,7 +6,7 @@
     "nav_follow": "Follow",
     "line": "It looks like home. It isn’t.",
     "lede": "Fly the whole solar system. Land on forty real worlds. Survive the dinosaurs. Then find out why nobody on Earth answers.",
-    "cta": "Follow the launch",
+    "cta": "Watch the teaser",
     "cta2": "See the worlds",
     "hero_alt": "An astronaut walks on the Moon under a huge Earth",
     "story_h": "You came home. Nobody answered.",
@@ -78,7 +78,7 @@
       ]
     ],
     "end_h": "Whose Earth is it?",
-    "end_p": "Coming soon to iPhone, iPad and Apple Vision Pro. Follow along for the first trailer.",
+    "end_p": "Coming soon to iPhone, iPad and Apple Vision Pro. Follow along to see it grow.",
     "end_alt": "A total eclipse of the Sun",
     "real": "Every picture on this page is from the game.",
     "legal": "Apple Vision Pro, iPad and iPhone are trademarks of Apple Inc.",
@@ -127,7 +127,10 @@
       ]
     ],
     "terms": "Terms",
-    "missing": "This page is lost in space."
+    "missing": "This page is lost in space.",
+    "trailer_h": "The first teaser.",
+    "trailer_play": "Play the teaser, 41 seconds, with sound",
+    "trailer_alt": "An astronaut walks on Io under an enormous Jupiter"
   },
   "pt-BR": {
     "status": "Em desenvolvimento",
@@ -136,7 +139,7 @@
     "nav_follow": "Seguir",
     "line": "Parece a sua casa. Não é.",
     "lede": "Voe por todo o sistema solar. Pouse em quarenta mundos reais. Sobreviva aos dinossauros. Depois descubra por que ninguém na Terra responde.",
-    "cta": "Acompanhe o lançamento",
+    "cta": "Assista ao teaser",
     "cta2": "Veja os mundos",
     "hero_alt": "Um astronauta caminha na Lua sob uma Terra enorme",
     "story_h": "Você voltou para casa. Ninguém respondeu.",
@@ -208,7 +211,7 @@
       ]
     ],
     "end_h": "De quem é esta Terra?",
-    "end_p": "Em breve para iPhone, iPad e Apple Vision Pro. Siga para ver o primeiro trailer.",
+    "end_p": "Em breve para iPhone, iPad e Apple Vision Pro. Siga para acompanhar o desenvolvimento.",
     "end_alt": "Um eclipse total do Sol",
     "real": "Todas as imagens desta página são do jogo.",
     "legal": "Apple Vision Pro, iPad e iPhone são marcas da Apple Inc.",
@@ -257,6 +260,9 @@
       ]
     ],
     "terms": "Termos",
-    "missing": "Esta página se perdeu no espaço."
+    "missing": "Esta página se perdeu no espaço.",
+    "trailer_h": "O primeiro teaser.",
+    "trailer_play": "Assistir ao teaser, 41 segundos, com som, em inglês",
+    "trailer_alt": "Um astronauta caminha em Io sob um Júpiter enorme"
   }
 }

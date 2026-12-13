@@ -29,7 +29,9 @@ def head(lang, title, description):
     share = f"{SITE}/assets/img/{SHARE[lang]}"
     data = {"@context": "https://schema.org", "@type": "VideoGame", "name": "Not Your Earth", "description": description,
             "image": f"{SITE}/assets/img/hero.webp", "url": url, "gamePlatform": ["iPhone", "iPad", "Apple Vision Pro"],
-            "sameAs": [u for _, u in FOLLOW], "author": {"@type": "Organization", "name": "Magic Lab Solutions", "url": STUDIO}}
+            "sameAs": [u for _, u in FOLLOW],
+            "trailer": {"@type": "VideoObject", "name": "Not Your Earth — " + TEXT[lang]["trailer_h"], "description": description, "uploadDate": "2026-12-13T12:00:00+01:00",
+                        "duration": "PT41S", "thumbnailUrl": f"{SITE}/assets/img/teaser.webp", "contentUrl": f"{SITE}/assets/video/teaser.mp4"}, "author": {"@type": "Organization", "name": "Magic Lab Solutions", "url": STUDIO}}
     return f'''<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}"><meta name="theme-color" content="#05060a">
@@ -76,7 +78,13 @@ def page(lang):
     <section class="hero">
       {picture("hero", "hero-tall", c["hero_alt"], lazy=False)}
       <div class="hero-copy"><div class="hero-title"><p class="kicker">{e(c["status"])}</p><h1 lang="en">Not<br>Your<br>Earth</h1><p class="line">{e(c["line"])}</p></div><p class="lede">{e(c["lede"])}</p>
-        <p class="actions"><a class="button" href="#follow">{e(c["cta"])}</a><a class="text-link" href="#worlds">{e(c["cta2"])}</a></p></div>
+        <p class="actions"><a class="button" href="#teaser">{e(c["cta"])}</a><a class="text-link" href="#worlds">{e(c["cta2"])}</a></p></div>
+    </section>
+
+    <section class="teaser" id="teaser"><h2 class="wrap reveal">{e(c["trailer_h"])}</h2>
+      <div class="player"><video controls playsinline preload="none" poster="/assets/img/teaser.webp" aria-label="{e(c["trailer_h"])}">
+        <source src="/assets/video/teaser-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 1/1)"><source src="/assets/video/teaser.mp4" type="video/mp4"></video>
+        <button type="button" aria-label="{e(c["trailer_play"])}">{picture("teaser", "teaser-tall", c["trailer_alt"])}<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11.3-6.8a1 1 0 0 0 0-1.72L9.5 4.34A1 1 0 0 0 8 5.2z"/></svg></span></button></div>
     </section>
 
     <section class="story">
