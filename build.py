@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds notyourearth.com: one page in each language of src/text.json, the 404 page and the sitemap.
-The built files are committed, and GitHub Pages serves them as they are. Run: python3 build.py"""
+The built files are committed, and deploy.sh publishes them. Run: python3 build.py"""
 import hashlib, html, json
 from pathlib import Path
 
