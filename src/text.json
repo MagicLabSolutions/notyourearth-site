@@ -5,15 +5,15 @@
     "nav_worlds": "Worlds",
     "nav_follow": "Follow",
     "line": "It looks like home. It isn’t.",
-    "lede": "Fly the whole solar system. Land on forty real worlds. Survive the dinosaurs. Then find out why nobody on Earth answers.",
+    "lede": "Fly the whole solar system. Land on forty real worlds. Wake an old ring and walk to the Moon. Then find out why nobody on Earth answers.",
     "cta": "Watch the teaser",
     "cta2": "See the worlds",
     "hero_alt": "An astronaut walks on the Moon under a huge Earth",
     "story_h": "You came home. Nobody answered.",
     "story": [
-      "On the way back, you flew through a patch of sky with no stars in it.",
+      "You went to see what lies past the last planet. The stars ahead slid aside, and you fell through.",
       "On the far side, everything is where it should be. The Moon is right. The coasts are right. But there are no cities, and no voices on the radio.",
-      "At night, small fires burn at the pyramids. And something out on the plains is far too big to be there."
+      "At night, small fires burn at the pyramids. Somebody lit them."
     ],
     "tour_h": "Every world you ever looked up at is a place.",
     "tour_p": "Go and stand on it. Forty of them have ground to land on, from the Moon to Pluto.",
@@ -84,9 +84,9 @@
     "legal": "Apple Vision Pro, iPad and iPhone are trademarks of Apple Inc.",
     "contact": "Contact",
     "privacy": "Privacy",
-    "rex_h": "Here, the dinosaurs never died.",
-    "rex_p": "Herds cross the plains. Raptors hunt in packs. And the big one has already seen you.",
-    "rex_alt": "A Tyrannosaurus rex towers over an astronaut on a green plain at sunset",
+    "rex_h": "You are not the only thing that fell through.",
+    "rex_p": "Out on the western plains, dinosaurs graze and hunt. And the big one has already seen you.",
+    "rex_alt": "A Tyrannosaurus rex roars at the astronaut on a plain at sunset",
     "fight_h": "Stand your ground. Or run.",
     "fight_p": "Your suit has a laser, but it overheats. Fire keeps them back. Inside the ship, nothing can reach you.",
     "fight_alt": "The astronaut fires a laser at a pack of feathered raptors",
@@ -130,7 +130,10 @@
     "missing": "This page is lost in space.",
     "trailer_h": "The first teaser.",
     "trailer_play": "Play the teaser, 41 seconds, with sound",
-    "trailer_alt": "An astronaut walks on Io under an enormous Jupiter"
+    "trailer_alt": "An astronaut walks on Io under an enormous Jupiter",
+    "gate_h": "This door opens on the Moon.",
+    "gate_p": "An old ring stands among the trees, close to where you land. Nobody knows who built it. Find its three missing stones, wake it, and walk through.",
+    "gate_alt": "The astronaut walks toward a great stone ring in a forest. Through it is the Moon."
   },
   "pt-BR": {
     "status": "Em desenvolvimento",
@@ -138,15 +141,15 @@
     "nav_worlds": "Mundos",
     "nav_follow": "Seguir",
     "line": "Parece a sua casa. Não é.",
-    "lede": "Voe por todo o sistema solar. Pouse em quarenta mundos reais. Sobreviva aos dinossauros. Depois descubra por que ninguém na Terra responde.",
+    "lede": "Voe por todo o sistema solar. Pouse em quarenta mundos reais. Desperte um anel antigo e vá andando até a Lua. Depois descubra por que ninguém na Terra responde.",
     "cta": "Assista ao teaser",
     "cta2": "Veja os mundos",
     "hero_alt": "Um astronauta caminha na Lua sob uma Terra enorme",
     "story_h": "Você voltou para casa. Ninguém respondeu.",
     "story": [
-      "No caminho de volta, você atravessou um pedaço do céu sem nenhuma estrela.",
+      "Você foi ver o que existe além do último planeta. As estrelas à frente se afastaram, e você caiu pela abertura.",
       "Do outro lado, tudo está no lugar certo. A Lua está certa. Os litorais estão certos. Mas não há cidades, nem vozes no rádio.",
-      "À noite, pequenas fogueiras queimam nas pirâmides. E algo lá nas planícies é grande demais para estar ali."
+      "À noite, pequenas fogueiras queimam nas pirâmides. Alguém as acendeu."
     ],
     "tour_h": "Cada mundo que você já viu no céu é um lugar.",
     "tour_p": "Vá até lá e pise nele. Quarenta deles têm chão para pousar, da Lua a Plutão.",
@@ -217,9 +220,9 @@
     "legal": "Apple Vision Pro, iPad e iPhone são marcas da Apple Inc.",
     "contact": "Contato",
     "privacy": "Privacidade",
-    "rex_h": "Aqui, os dinossauros nunca morreram.",
-    "rex_p": "Manadas cruzam as planícies. Raptores caçam em bando. E o maior deles já viu você.",
-    "rex_alt": "Um Tyrannosaurus rex gigante diante de um astronauta em uma planície ao pôr do sol",
+    "rex_h": "Você não foi o único a cair aqui.",
+    "rex_p": "Nas planícies do oeste, dinossauros pastam e caçam. E o maior deles já viu você.",
+    "rex_alt": "Um Tyrannosaurus rex ruge diante do astronauta em uma planície ao pôr do sol",
     "fight_h": "Enfrente. Ou corra.",
     "fight_p": "Seu traje tem um laser, mas ele superaquece. O fogo mantém todos longe. Dentro da nave, nada alcança você.",
     "fight_alt": "O astronauta dispara um laser contra um bando de raptores com penas",
@@ -263,6 +266,9 @@
     "missing": "Esta página se perdeu no espaço.",
     "trailer_h": "O primeiro teaser.",
     "trailer_play": "Assistir ao teaser, 41 segundos, com som, em inglês",
-    "trailer_alt": "Um astronauta caminha em Io sob um Júpiter enorme"
+    "trailer_alt": "Um astronauta caminha em Io sob um Júpiter enorme",
+    "gate_h": "Esta porta dá para a Lua.",
+    "gate_p": "Um anel antigo fica entre as árvores, perto de onde você pousa. Ninguém sabe quem o construiu. Encontre as três pedras que faltam, desperte o anel e atravesse.",
+    "gate_alt": "O astronauta caminha até um grande anel de pedra na floresta. Do outro lado está a Lua."
   }
 }

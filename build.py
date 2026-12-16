@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds notyourearth.com: one page in each language of src/text.json, the 404 page and the sitemap.
 The built files are committed, and deploy.sh publishes them. Run: python3 build.py"""
-import hashlib, html, json
+import hashlib, html, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -10,12 +10,19 @@ TEXT = json.loads((ROOT / "src/text.json").read_text())
 PATHS = {"en": "/", "pt-BR": "/pt-BR/"}
 NAMES = {"en": "English", "pt-BR": "Português"}
 LOCALES = {"en": "en_US", "pt-BR": "pt_BR"}
-SHARE = {"en": "share-en-98dcbf6486.jpg", "pt-BR": "share-pt-BR-4fbdb2a04e.jpg"}
+SHARE = {"en": "share-en-7f17b74ee6.jpg", "pt-BR": "share-pt-BR-07d1c44830.jpg"}
 FOLLOW = [("YouTube", "https://www.youtube.com/@notyourearthgame"), ("TikTok", "https://www.tiktok.com/@notyourearthgame"),
           ("Instagram", "https://www.instagram.com/notyourearthgame/")]
 CSS = "/assets/site.css?v=" + hashlib.sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:10]
 SCRIPT = (ROOT / "src/page.js").read_text()
 e = html.escape
+
+
+def stamped(page):
+    """Every picture and video asked for with a few letters of what is in it, so that a new one is never the old one a browser kept."""
+    def mark(m):
+        return f"{m[0]}?v={hashlib.sha256((ROOT / m[0].lstrip('/')).read_bytes()).hexdigest()[:8]}"
+    return re.sub(r"/assets/(?:img/(?!share-)|video/)[\w.-]+\.(?:webp|png|jpg|mp4)", mark, page)
 
 
 def picture(wide, tall, alt, lazy=True):
@@ -30,7 +37,7 @@ def head(lang, title, description):
     data = {"@context": "https://schema.org", "@type": "VideoGame", "name": "Not Your Earth", "description": description,
             "image": f"{SITE}/assets/img/hero.webp", "url": url, "gamePlatform": ["iPhone", "iPad", "Apple Vision Pro"],
             "sameAs": [u for _, u in FOLLOW],
-            "trailer": {"@type": "VideoObject", "name": "Not Your Earth — " + TEXT[lang]["trailer_h"], "description": description, "uploadDate": "2026-12-13T12:00:00+01:00",
+            "trailer": {"@type": "VideoObject", "name": "Not Your Earth — " + TEXT[lang]["trailer_h"], "description": description, "uploadDate": "2026-12-16T23:00:00+01:00",
                         "duration": "PT41S", "thumbnailUrl": f"{SITE}/assets/img/teaser.webp", "contentUrl": f"{SITE}/assets/video/teaser.mp4"}, "author": {"@type": "Organization", "name": "Magic Lab Solutions", "url": STUDIO}}
     return f'''<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{e(title)}</title>
@@ -92,6 +99,22 @@ def page(lang):
       <div class="story-copy reveal"><h2>{e(c["story_h"])}</h2>{"".join(f"<p>{e(p)}</p>" for p in c["story"])}</div>
     </section>
 
+    <section class="rex gate">
+      {picture("gate", "gate-tall", c["gate_alt"])}
+      <div class="rex-copy reveal"><h2>{e(c["gate_h"])}</h2><p class="lede">{e(c["gate_p"])}</p></div>
+    </section>
+
+    <section class="worlds" id="worlds">
+      <div class="wrap reveal"><h2>{e(c["tour_h"])}</h2><p class="lede">{e(c["tour_p"])}</p></div>
+      <div class="stage">{figures}</div>
+      <div class="tabs" role="tablist" aria-label="{e(c["tour_label"])}">{tabs}</div>
+    </section>
+
+    <section class="seat">
+      <img src="/assets/img/jump.webp" width="1920" height="1080" loading="lazy" alt="{e(c["seat_alt"])}">
+      <div class="wrap reveal"><h2>{e(c["seat_h"])}</h2><p class="lede">{e(c["seat_p"])}</p></div>
+    </section>
+
     <section class="rex">
       {picture("rex", "rex-tall", c["rex_alt"])}
       <div class="rex-copy reveal"><h2>{e(c["rex_h"])}</h2><p class="lede">{e(c["rex_p"])}</p></div>
@@ -105,17 +128,6 @@ def page(lang):
     <section class="kinds wrap">
       <div class="reveal"><h2>{e(c["kinds_h"])}</h2><p class="lede">{e(c["kinds_p"])}</p></div>
       <ul>{kinds}</ul>
-    </section>
-
-    <section class="worlds" id="worlds">
-      <div class="wrap reveal"><h2>{e(c["tour_h"])}</h2><p class="lede">{e(c["tour_p"])}</p></div>
-      <div class="stage">{figures}</div>
-      <div class="tabs" role="tablist" aria-label="{e(c["tour_label"])}">{tabs}</div>
-    </section>
-
-    <section class="seat">
-      <img src="/assets/img/jump.webp" width="1920" height="1080" loading="lazy" alt="{e(c["seat_alt"])}">
-      <div class="wrap reveal"><h2>{e(c["seat_h"])}</h2><p class="lede">{e(c["seat_p"])}</p></div>
     </section>
 
     <section class="live wrap"><h2 class="reveal">{e(c["live_h"])}</h2>
@@ -148,8 +160,8 @@ def missing():
 for lang, path in PATHS.items():
     out = ROOT / path.strip("/") / "index.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(page(lang))
-(ROOT / "404.html").write_text(missing())
+    out.write_text(stamped(page(lang)))
+(ROOT / "404.html").write_text(stamped(missing()))
 links = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{p}"/>' for l, p in PATHS.items())
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "".join(f"<url><loc>{SITE}{p}</loc>{links}</url>\n" for p in PATHS.values()) + "</urlset>\n")
